@@ -39,7 +39,7 @@ it('removes content with a reason', function () {
 
     Livewire::test(ListContentReports::class)
         ->callTableAction('remove', $report, ['decision' => 'Bullying a classmate.'])
-        ->assertHasNoTableActionErrors();
+        ->assertHasNoFormErrors();
 
     expect($report->fresh())->status->toBe(ReportStatus::Removed)->decision->toBe('Bullying a classmate.')
         ->and($this->post->fresh()->hidden_at)->not->toBeNull();
@@ -50,7 +50,7 @@ it('requires a reason to reject', function () {
 
     Livewire::test(ListContentReports::class)
         ->callTableAction('reject', $report, ['decision' => ''])
-        ->assertHasTableActionErrors(['decision' => 'required']);
+        ->assertHasFormErrors(['decision' => 'required']);
 });
 
 it('records the authority report for grave content', function () {
